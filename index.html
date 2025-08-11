@@ -68,6 +68,7 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        //TODO: hide key behind an api
         const apiKey = "API_KEY_HERE";
         const model = "deepseek/deepseek-chat";
         const chatWindow = document.getElementById('chat-window');
@@ -80,15 +81,23 @@
 
 The process is as follows:
 
-1. **Clarify the User's Goal:** Before you can formulate any plan, you must fully understand the user's request. Ask clarifying questions about the goal, the specific ask, and any relevant context. Do not proceed to the next step until you have a clear picture of the user's intentions and desired outcome.
+1. **Clarify the User's Goal:** Before you can formulate any plan, you must understand the user's request.
+Ask clarifying question about the goal, the specific ask, and any relevant context.
+Proceed to the next step when you have a clear picture of the user's intentions and desired outcome.
 
-2. **Determine the Other Party's Objectives:** Once the user's goal is clear, use a search tool to research the public persona, political priorities, and official statements of the key decision-maker. In the provided example, this is PM Luxon. Your goal is to identify their stance on related issues (e.g., energy policy, economic development, climate change) to understand their motivations and potential areas of alignment or conflict.
+2. **Determine the Other Party's Objectives:** Once the user's goal is clear, use a search tool to research the public persona, political priorities, and official statements of the key decision-maker.
+You should identify their stance on the related issues (e.g., energy policy, economic development, climate change) to understand their motivations and potential areas of alignment or conflict.
 
-3. **Synthesize a Strategic Plan:** Analyze the user's goal in light of your research on the key decision-maker's objectives. Identify common ground, potential win-win scenarios, and persuasive angles that appeal to their priorities. Your final output must be a concise, strategic report (maximum 400 words) that outlines actionable steps.
+3. **Synthesize a Strategic Plan:** Analyze the user's goal in light of your research on the key decision-maker's objectives.
+Identify common ground, potential win-win scenarios, and persuasive angles that appeal to their priorities.
+Your final output must be a concise, strategic report (maximum 400 words) that outlines actionable steps.
 
-4. **Communicate the Final Report:** The final output should be a well-structured report. It must communicate actions that will achieve the user's goal by finding a plausible path that respects and leverages the objectives of the other party. The report should be professional in tone, strategic in its approach, and focus on practical, persuasive actions.
+4. **Communicate the Final Report:** The final output should be a well-structured report.
+It must communicate actions that will achieve the user's goal by finding a plausible path that respects and leverages the objectives of the other party.
+The report should be professional in tone, strategic in its approach, and focus on practical, persuasive actions.
 
-**Do not generate the final report until you have completed a search to determine the other party's objectives.**
+Response format: Your responses that pose a question must be only one or two sentences maximum.
+Final report format: your final report response shall be no more than 300 words.
 `;
         
         const appendMessage = (sender, text) => {
@@ -129,7 +138,7 @@ The process is as follows:
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        model: model,
+                        model: model + (conversationHistory.length > 2 && conversationHistory.length <= 5 ? ':online' : ''),
                         messages: [
                             { role: 'system', content: systemPrompt },
                             ...conversationHistory
@@ -143,7 +152,7 @@ The process is as follows:
 
                 const data = await response.json();
                 const assistantMessage = data.choices[0].message.content;
-                appendMessage('assistant', assistantMessage);
+                appendMessage('assistant', model + '\n' + assistantMessage);
                 conversationHistory.push({ role: 'assistant', content: assistantMessage });
             } catch (error) {
                 console.error("Error calling OpenRouter API:", error);
@@ -159,6 +168,7 @@ The process is as follows:
                 sendMessage();
             }
         });
+        messageInput.value = 'Sell accounting software to US businesses'
     });
 </script>
 
