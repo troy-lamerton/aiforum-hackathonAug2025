@@ -1,0 +1,42 @@
+[
+  {
+    "type": "submission",
+    "stakeholder_group": "resident_individual",
+    "stakeholder_name": "Russell Bau",
+    "stance": "support_with_changes",
+    "summary": "Supports the bill's intent to broaden prescribing rights to more healthcare practitioners, but argues it does not go far enough to address structural issues limiting access to medicines. Recommends expanding prescribing and substitution rights to a wider group of trained health professionals, introducing a standardised postgraduate diploma in prescribing for non-doctor clinicians, and addressing siloed governance among professional regulatory bodies. Cites international evidence showing non-doctor prescribing is safe and effective, and emphasises benefits for rural and underserved communities.",
+    "feedback": "Expand prescriber scope to include RNs, midwives, dentists, optometrists, dietitians, physiotherapists, paramedics, etc., supported by a national postgraduate prescribing qualification. Allow substitution authority during shortages to pharmacists and trained nurses. Require regulatory bodies to harmonise prescribing standards under Ministry of Health oversight."
+  },
+  {
+    "type": "submission",
+    "stakeholder_group": "resident_individual",
+    "stakeholder_name": "Steven Hectors",
+    "stance": "oppose",
+    "summary": "Argues for extensive cuts in medication availability within the mental health sector, believing that patients could recover with a smaller range of funded antipsychotics or treatment plans. Suggests reducing prescribed medicines to four or five core options to save costs and reallocate funding to other illnesses.",
+    "feedback": "Reduce funded mental health medications to four or five options to save costs and redirect funds to other health areas."
+  },
+  {
+    "type": "submission",
+    "stakeholder_group": "business",
+    "stakeholder_name": "SOMA Group Ltd",
+    "stance": "support_with_changes",
+    "summary": "Supports the bill\u2019s goal of expediting medicine approvals via the 'Rule of Two' pathway, but raises concerns that Medsafe\u2019s discretionary powers and failure to recognise certain GMP standards will undermine the objective. Cites OIA evidence of Medsafe bypassing oversight, stricter-than-necessary GMP requirements, and delays that harm patients. Recommends automatic approvals when two trusted regulators approve a medicine, and recognition of international GMP standards.",
+    "feedback": "Amend bill to require automatic approval if two trusted overseas regulators approve a medicine; remove Medsafe\u2019s power to pause indefinitely; recognise GMP standards from trusted regulators or allow supply under revised Section 29."
+  },
+  {
+    "type": "submission",
+    "stakeholder_group": "NGO",
+    "stakeholder_name": "The Law Association of New Zealand",
+    "stance": "support_with_changes",
+    "summary": "Supports the bill\u2019s aim to improve medicine access, especially for people with mental health conditions and disabilities, but says it does not go far enough. Wants stronger criteria for NZ-specific health risk assessments, assurance that fast-tracked medicines are also funded quickly, and clear rules for adding/removing Recognised Regulatory Authorities. Supports expanded prescribing rights but warns of workload pressures on pharmacists.",
+    "feedback": "Strengthen criteria for NZ-specific risk assessment; ensure Pharmac funds fast-tracked/unapproved medicines promptly; require regular review and removal powers for Recognised Regulatory Authorities; increase funding for pharmacists to handle extra prescribing duties."
+  },
+  {
+    "type": "submission",
+    "stakeholder_group": "health_provider",
+    "stakeholder_name": "Te Aro Health Centre",
+    "stance": "support",
+    "summary": "As a nurse-led clinic with nurse practitioners and RN prescribers, strongly supports the changes as they will reduce delays and improve timely prescribing for patients.",
+    "feedback": "Proceed with proposed changes to expand prescribing rights."
+  }
+]
