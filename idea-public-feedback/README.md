@@ -1,10 +1,8 @@
 ## Why
 
-Highlight unheard voices
-Identifying unrespected perspectives
-Identifying groups missing from the feedback
-
-Leading to gaps in understanding the bill's impacts
+- Highlight unheard voices
+- Identifying unrespected perspectives
+- Identifying groups missing from the feedback, leading to gaps in understanding the bill's impacts
 
 ## How
 
@@ -30,6 +28,8 @@ People's feedback is listened to --> People feel they are being listened to - be
 
 ## Example
 
+**Note that all provided example documents were randomly selected and do not reflect the actual sentiment of the NZ public.**
+
 Key data points about the submitter:
 - Id
 - Name
@@ -51,5 +51,7 @@ Consultation / Feedback / Opinions
 Proposed revisions
 
 ## Acknowledgements
+
+Team: Tom L. & Troy L. & Walter from Stats NZ
 
 Thanks to `https://bills.parliament.nz` for their public API for retrieving feedback document titles.
