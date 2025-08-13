@@ -4,15 +4,29 @@ const https = require('https');
 
 (async () => {
     const titlesAndIds = await fetchPageOfSubmissions();
-    titlesAndIds.forEach(titleAndId => downloadPdf(titleAndId.id));
+    for (const titleAndId of titlesAndIds) {
+        await downloadPdf(titleAndId.id);
+    }
 })()
 
 async function downloadPdf(docId) {
-    const webpageWithDownloadLink = `https://www.parliament.nz/resource/en-NZ/${docId}/`;
-    const response = await fetch(webpageWithDownloadLink);
+    const response = await fetch(`https://www.parliament.nz/en/pb/sc/submissions-and-advice/document/${docId}/?`, {
+        "credentials": "omit",
+        "headers": {
+            "User-Agent": "Chrome/123.0 (Windows 8; rv:138.0)",
+            "Accept": "text/html",
+            "Accept-Language": "en-CA,en;q=0.5",
+            "Upgrade-Insecure-Requests": "1",
+        },
+        "method": "GET",
+        "mode": "cors"
+    });
     const html = await response.text();
+    // FIXME: use a real browser because there is no public api for advice
     const { window } = new JSDOM(html);
-    const downloadLink = window.document.querySelector('.related-links__legacy-link > a').href;
+    const downloadLink = window.document.querySelector('.related-links__legacy-link');
+    console.log(downloadLink)
+    throw downloadLink
     
     const file = fs.createWriteStream(`${docId}.pdf`);
     https.get(downloadLink, (response) => {
@@ -27,7 +41,7 @@ async function downloadPdf(docId) {
 async function fetchPageOfSubmissions() {
     // hardcoded for a specific bill
     const response = await fetch("https://bills.parliament.nz/api/data/v1/search", {
-        "credentials": "include",
+        "credentials": "same-origin",
         "headers": {
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:141.0) Chrome/123.0",
             "Accept": "*/*",
